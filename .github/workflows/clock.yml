@@ -1,0 +1,33 @@
+name: Publication des corrections
+
+on:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: calendar-clock
+  cancel-in-progress: false
+
+jobs:
+  clock:
+    if: github.repository == 'cnartatez-lgtm/mes-dictees' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/calendar.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CALENDAR_KEY: ${{ secrets.CALENDAR_KEY }}

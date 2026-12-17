@@ -1,0 +1,30 @@
+name: Calendrier des dictées
+run-name: Demande de correction
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  request:
+    if: github.repository == 'cnartatez-lgtm/mes-dictees' && github.event.issue.title == 'Calendrier des dictées'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/calendar.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CALENDAR_KEY: ${{ secrets.CALENDAR_KEY }}

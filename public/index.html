@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f4">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mes dictées · A2</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand" lang="fr"><img width="35" height="35" src="./icon.svg" alt="">Mes dictées</div>
+    <nav>
+      <button id="lang"><i data-icon="globe"></i><span>ES</span></button>
+      <button id="library" class="pill" hidden><i data-icon="library-big"></i><span data-i="classes">Clases</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="gate">
+      <img src="./art/nice.webp" alt="">
+      <h1 data-i="loading">Cargando la clase…</h1>
+      <p></p>
+      <noscript>Activa JavaScript para escuchar el dictado.</noscript>
+    </section>
+    <article id="player" hidden>
+      <figure>
+        <img id="art" alt="" fetchpriority="high">
+        <figcaption lang="fr"><span id="place"></span><svg viewBox="0 0 92 13" aria-hidden="true"><path d="M3 9Q47 -1 89 6M16 12Q58 4 77 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></figcaption>
+      </figure>
+      <div class="content">
+        <div class="title-row">
+          <div class="meta"><span id="level"></span><i data-icon="calendar-days"></i><time id="date"></time><b>·</b><span id="teacher"></span></div>
+          <h1 id="title" lang="fr"></h1>
+        </div>
+        <div class="chapters" role="group">
+          <button data-chapter="0"><i data-icon="headphones"></i><span data-i="read">Lectura</span></button>
+          <button data-chapter="1"><i data-icon="pencil-line"></i><span data-i="dictate">Dictado</span></button>
+          <button data-chapter="2"><i data-icon="book-open"></i><span data-i="review">Repaso</span></button>
+        </div>
+        <div class="track">
+          <div id="wave"></div>
+          <div class="times"><span id="elapsed">0:00</span><span id="duration"></span></div>
+        </div>
+        <div class="transport">
+          <button id="repeat" aria-pressed="false"><i data-icon="repeat"></i></button>
+          <button id="back" class="skip"><i data-icon="rotate-ccw"></i><span>10</span></button>
+          <button id="play" disabled><i data-icon="play"></i></button>
+          <button id="forward" class="skip"><i data-icon="rotate-cw"></i><span>10</span></button>
+          <button id="share"><i data-icon="share-2"></i></button>
+        </div>
+        <div class="speed" role="group">
+          <span><i data-icon="gauge"></i><span data-i="speed">Velocidad</span></span>
+          <div id="rates">
+            <button data-speed="0.5">0,5×</button>
+            <button data-speed="0.75">0,75×</button>
+            <button data-speed="0.9">0,9×</button>
+            <button data-speed="1" aria-pressed="true">1×</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="text"><i data-icon="lock-keyhole"></i><span data-i="text">Ver texto</span></button>
+          <button id="done" aria-pressed="false"><i data-icon="circle-check"></i><span data-i="mark">Marcar como hecho</span></button>
+        </div>
+        <button id="manage" hidden><i data-icon="calendar-clock"></i><span data-i="manage">Programar corrección</span></button>
+        <audio id="audio" preload="auto" playsinline></audio>
+      </div>
+    </article>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="sheet-inner">
+      <div class="sheet-top"><h2 id="heading"></h2><button id="close"><i data-icon="x"></i></button></div>
+      <div id="body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,6 @@
+*.bin binary
+*.woff2 binary
+*.webp binary
+*.js text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
