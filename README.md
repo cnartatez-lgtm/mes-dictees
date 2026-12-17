@@ -1,6 +1,8 @@
 # Mes dictées
 
-Reproductor móvil de dictados de francés A2. Se escribe en el cuaderno. La interfaz se puede usar en español y en francés.
+Reproductor móvil de dictados de francés A2 para uso educativo con [Solidarité Migrants Rueil](https://solidarite-migrants-rueil.fr/). Se escribe en el cuaderno.
+
+El icono del globo permite elegir los botones en español, francés, inglés, portugués, italiano, chino simplificado, japonés, coreano, árabe o hindi. Se recuerda la elección en cada navegador. La guía de 15 segundos, las fechas, los mensajes, el audio y el texto permanecen en francés.
 
 ## Escuchar
 
@@ -10,7 +12,7 @@ Abre el enlace completo de la clase. El botón central reproduce y pausa. Los tr
 
 ## Compartir
 
-El icono a la derecha del reproductor comparte el enlace de estudiante, incluso desde la vista docente. Quien tenga el enlace podrá escuchar los audios de la colección. Evita publicar enlaces de acceso en el repositorio o en incidencias.
+El icono a la derecha del reproductor ofrece un QR y el enlace de estudiante, incluso desde la vista docente. Quien tenga el enlace completo podrá escuchar los audios de la colección sin cuenta ni instalación. Evita publicar enlaces de acceso en el repositorio o en incidencias.
 
 La vista docente permite leer el texto y compartir un enlace que abre la corrección inmediatamente. Para programarla, elige la fecha y la hora local y confirma la solicitud prellenada con una cuenta de GitHub. La solicitud es pública y solo contiene el identificador de la clase, las fechas y la firma. Puedes cambiar la fecha o anular la programación antes de la publicación.
 
@@ -22,7 +24,7 @@ La hora indicada es el momento más temprano de publicación. La ejecución de G
 2. Instala Node 24, FFmpeg y las dependencias con `npm ci`. Añade el nuevo archivo de ilustración a `public/art`.
 3. Añade una entrada a `.local/lessons.json` siguiendo la estructura existente. Usa un identificador nuevo con minúsculas, dígitos y guiones. Los tres tiempos en `chapters` son segundos desde el principio. En `paragraphs`, el primer elemento es el título dictado.
 4. Ejecuta `node scripts/pack.mjs`. Usa `--refresh` si sustituyes un audio ya procesado. Los enlaces se guardan en `.local/links.json`.
-5. Ejecuta `npm test` y `npm run dev`. Para probar el reproductor, abre la dirección local con el fragmento del enlace de estudiante. Con Google Chrome instalado, `node tests/player.mjs` prueba la versión publicada.
+5. Ejecuta `npm test` y `npm run dev`. Para probar el reproductor, abre la dirección local con el fragmento del enlace de estudiante. Con Google Chrome instalado, `node tests/languages.mjs` comprueba la interfaz local y `node tests/player.mjs` prueba la versión publicada.
 6. Revisa las diferencias, guarda los cambios de `public` en la rama `main` y súbelos. El flujo de Pages publica solo esa carpeta.
 
 ## Funcionamiento del calendario
@@ -31,4 +33,4 @@ El enlace docente deriva dos claves distintas para el acceso de la clase y la pr
 
 La primera solicitud pendiente activa el reloj. Este se desactiva al vaciarse la cola. Ante una demora prolongada se puede ejecutar manualmente «Publication des corrections» en GitHub Actions.
 
-Las tipografías se sirven localmente y sus licencias están en `public/fonts`. Los iconos de Lucide incluyen su licencia en `public/lucide-license.txt`.
+Las tipografías se sirven localmente y sus licencias están en `public/fonts`. Los iconos de Lucide incluyen su licencia en `public/lucide-license.txt`. El QR se genera en el navegador mediante uqr. La copia de `node_modules/uqr/dist/index.mjs` y su licencia están en `public/vendor`.

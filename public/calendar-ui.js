@@ -1,14 +1,15 @@
 import { command } from './keys.js'
+import { releaseDate } from './i18n.js'
 
 const localTime = date => new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
   .toISOString().slice(0, 16)
 
-export async function showCalendar({ lesson, key, fr, body, share, getStatus, notify }) {
-  const t = (es, french) => fr ? french : es
+export async function showCalendar({ lesson, key, controls, localize, body, share, getStatus, notify }) {
   const add = (tag, text, className = '') => {
     const element = document.createElement(tag)
     element.textContent = text
     element.className = className
+    if(tag==='a' || tag==='button') localize(element)
     body.append(element)
     return element
   }
@@ -24,46 +25,43 @@ export async function showCalendar({ lesson, key, fr, body, share, getStatus, no
     a.rel = 'noopener noreferrer'
     return a
   }
-  const error = t('No se pudo preparar el enlace.', 'Impossible de préparer le lien.')
-  const status = add('p', t('Consultando la fecha…', 'Vérification de la date…'))
+  const error = 'Impossible de préparer le lien.'
+  const status = add('p', 'Vérification de la date…')
   status.setAttribute('role', 'status')
-  const shareNow = add('button', t('Compartir corrección ahora', 'Partager le corrigé maintenant'), 'secondary')
+  const shareNow = add('button', controls.shareNow, 'secondary')
   shareNow.type = 'button'
   shareNow.onclick = async () => {
     try { await share() }
     catch (e) { if (e.name !== 'AbortError') notify(error) }
   }
-  add('p', t('El enlace directo permite ver el texto sin GitHub.', 'Le lien direct donne accès au texte sans GitHub.'))
+  add('p', 'Le lien direct donne accès au texte sans GitHub.')
 
   let current
   try { current = await getStatus() }
-  catch { notify(t('No se pudo verificar la fecha.', 'Impossible de vérifier la date.')) }
+  catch { notify('Impossible de vérifier la date.') }
   if (!body.contains(status)) return
   if (current?.key) {
-    status.textContent = t('La corrección ya está publicada.', 'Le corrigé est déjà publié.')
+    status.textContent = 'Le corrigé est déjà publié.'
     return
   }
   const pending = current?.at > Date.now()
   if (pending) {
-    const date = new Date(current.at).toLocaleString(fr ? 'fr-FR' : 'es-ES', { dateStyle: 'medium', timeStyle: 'short' })
-    status.textContent = t('Programada para el ', 'Publication prévue le ') + date
+    status.textContent = releaseDate(current.at)
   } else if (current?.at) {
-    status.textContent = t('Publicación en espera. Vuelve a consultar en unos minutos.',
-      'Publication en attente. Revenez dans quelques minutes.')
+    status.textContent = 'Publication en attente. Revenez dans quelques minutes.'
     return
   } else status.remove()
 
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const label = add('label', t('Fecha y hora local', 'Date et heure locales') + (zone ? ' (' + zone + ')' : ''))
+  const label = add('label', 'Date et heure locales' + (zone ? ' (' + zone + ')' : ''))
   const input = add('input', '')
   label.htmlFor = input.id = 'release-at'
   input.type = 'datetime-local'
   input.required = true
   input.min = localTime(new Date(Date.now() + 60_000))
-  add('p', t('Confirma la solicitud con tu cuenta de GitHub. Será pública, sin claves ni transcripción. La publicación puede tardar unos minutos.',
-    'Confirmez la demande avec votre compte GitHub. Elle sera publique, sans clé ni transcription. La publication peut prendre quelques minutes.'))
-  const send = link(pending ? t('Cambiar fecha en GitHub', 'Modifier la date sur GitHub')
-    : t('Programar en GitHub', 'Programmer sur GitHub'), 'primary')
+  add('p', 'Confirmez la demande avec votre compte GitHub. Elle sera publique, sans clé ni transcription. La publication peut prendre quelques minutes.')
+  const send = link(pending ? controls.reschedule
+    : controls.schedule, 'primary')
   send.setAttribute('role', 'link')
   send.tabIndex = 0
   send.setAttribute('aria-disabled', 'true')
@@ -71,7 +69,7 @@ export async function showCalendar({ lesson, key, fr, body, share, getStatus, no
   function selectedTime() {
     const date = new Date(input.value)
     const valid = date.getTime() > Date.now() && localTime(date) === input.value
-    input.setCustomValidity(!input.value || valid ? '' : t('Elige una fecha futura válida.', 'Choisissez une date future valide.'))
+    input.setCustomValidity(!input.value || valid ? '' : 'Choisissez une date future valide.')
     return date.getTime()
   }
   input.oninput = async () => {
@@ -91,7 +89,7 @@ export async function showCalendar({ lesson, key, fr, body, share, getStatus, no
     if (!input.reportValidity() || !send.hasAttribute('href')) event.preventDefault()
   }
   if (pending) {
-    const cancel = link(t('Anular programación en GitHub', 'Annuler la programmation sur GitHub'), 'secondary')
+    const cancel = link(controls.cancel, 'secondary')
     try { cancel.href = await issueURL(0) }
     catch { cancel.remove(); notify(error) }
   }

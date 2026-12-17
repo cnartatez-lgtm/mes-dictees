@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="fr" dir="ltr" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,23 +11,23 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <header>
     <div class="brand" lang="fr"><img width="35" height="35" src="./icon.svg" alt="">Mes dictées</div>
     <nav>
-      <button id="lang"><i data-icon="globe"></i><span>ES</span></button>
-      <button id="library" class="pill" hidden><i data-icon="library-big"></i><span data-i="classes">Clases</span></button>
+      <button id="lang" aria-haspopup="dialog"><i data-icon="globe"></i><span>FR</span><i data-icon="chevron-down"></i></button>
+      <button id="library" class="pill" hidden><i data-icon="library-big"></i><span data-i="classes">Cours</span></button>
     </nav>
   </header>
   <main>
     <section id="gate">
       <img src="./art/nice.webp" alt="">
-      <h1 data-i="loading">Cargando la clase…</h1>
+      <h1>Chargement du cours…</h1>
       <p></p>
-      <noscript>Activa JavaScript para escuchar el dictado.</noscript>
+      <noscript>Activez JavaScript pour écouter la dictée.</noscript>
     </section>
     <article id="player" hidden>
       <figure>
@@ -39,10 +39,10 @@
           <div class="meta"><span id="level"></span><i data-icon="calendar-days"></i><time id="date"></time><b>·</b><span id="teacher"></span></div>
           <h1 id="title" lang="fr"></h1>
         </div>
-        <div class="chapters" role="group">
-          <button data-chapter="0"><i data-icon="headphones"></i><span data-i="read">Lectura</span></button>
-          <button data-chapter="1"><i data-icon="pencil-line"></i><span data-i="dictate">Dictado</span></button>
-          <button data-chapter="2"><i data-icon="book-open"></i><span data-i="review">Repaso</span></button>
+        <div class="chapters" role="group" aria-label="Parties de l’enregistrement">
+          <button data-chapter="0"><i data-icon="headphones"></i><span data-i="read">Lecture</span></button>
+          <button data-chapter="1"><i data-icon="pencil-line"></i><span data-i="dictate">Dictée</span></button>
+          <button data-chapter="2"><i data-icon="book-open"></i><span data-i="review">Relecture</span></button>
         </div>
         <div class="track">
           <div id="wave"></div>
@@ -55,8 +55,8 @@
           <button id="forward" class="skip"><i data-icon="rotate-cw"></i><span>10</span></button>
           <button id="share"><i data-icon="share-2"></i></button>
         </div>
-        <div class="speed" role="group">
-          <span><i data-icon="gauge"></i><span data-i="speed">Velocidad</span></span>
+        <div class="speed" role="group" aria-label="Vitesse de lecture">
+          <span><i data-icon="gauge"></i><span>Vitesse</span></span>
           <div id="rates">
             <button data-speed="0.5">0,5×</button>
             <button data-speed="0.75">0,75×</button>
@@ -65,13 +65,28 @@
           </div>
         </div>
         <div class="actions">
-          <button id="text"><i data-icon="lock-keyhole"></i><span data-i="text">Ver texto</span></button>
-          <button id="done" aria-pressed="false"><i data-icon="circle-check"></i><span data-i="mark">Marcar como hecho</span></button>
+          <button id="text"><i data-icon="lock-keyhole"></i><span data-i="text">Voir le texte</span></button>
+          <button id="done" aria-pressed="false"><i data-icon="circle-check"></i><span data-i="mark">Marquer comme fait</span></button>
         </div>
-        <button id="manage" hidden><i data-icon="calendar-clock"></i><span data-i="manage">Programar corrección</span></button>
+        <button id="manage" hidden><i data-icon="calendar-clock"></i><span data-i="manage">Programmer le corrigé</span></button>
         <audio id="audio" preload="auto" playsinline></audio>
       </div>
     </article>
+    <footer>
+      <button id="help" aria-controls="tour" aria-expanded="false" hidden><i data-icon="circle-help"></i><span data-i="help">Guide rapide</span><small dir="ltr">15 s</small></button>
+      <p>Application à usage pédagogique pour<br><a href="https://solidarite-migrants-rueil.fr/" target="_blank" rel="noopener noreferrer">Solidarité Migrants Rueil</a></p>
+    </footer>
+    <aside id="tour" hidden aria-label="Guide rapide">
+      <div class="steps" aria-live="polite" aria-atomic="true">
+        <span id="counter"></span><p id="tip"></p>
+      </div>
+      <div class="tour-buttons">
+        <button id="previous"><i data-icon="chevron-right"></i></button>
+        <button id="hold"><i data-icon="pause"></i></button>
+        <button id="next"><i data-icon="chevron-right"></i></button>
+        <button id="stop"><i data-icon="x"></i></button>
+      </div>
+    </aside>
     <div id="toast" role="status" aria-live="polite"></div>
   </main>
   <dialog id="sheet" aria-labelledby="heading">
