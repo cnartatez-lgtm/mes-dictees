@@ -1,0 +1,13 @@
+.local/
+.env*
+node_modules/
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.aac
+*.opus
+*.log
+test-results/
+playwright-report/
+*.key
